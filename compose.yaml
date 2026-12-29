@@ -1,0 +1,17 @@
+services:
+  next-up:
+    build: .
+    image: ${NEXT_UP_IMAGE:-next-up:local}
+    pull_policy: build
+    container_name: ${NEXT_UP_CONTAINER_NAME:-next-up}
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      # Localhost only: the app has no login, so to share it, put Tailscale or an
+      # authenticating reverse proxy in front of http://127.0.0.1:8098.
+      - "127.0.0.1:${NEXT_UP_PORT:-8098}:8080"
+    volumes:
+      - next-up:/data
+
+volumes:
+  next-up:

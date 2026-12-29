@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Next Up</title>
+<style>
+:root{--bg:#141b26;--deep:#0e141d;--card:#1d2735;--card2:#263345;--line:#33435a;--text:#dbe4ef;--mute:#94a6bc;--link:#6cc0f5;--sale:#b6ec4b;--saleBg:#40591a;--go:#5b9a22;--warn:#f0b95a;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(#1f3048,var(--bg) 420px) no-repeat var(--bg);color:var(--text);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{background:var(--deep)}
+header .wrap{display:flex;align-items:center;gap:16px;padding-block:12px;flex-wrap:wrap}
+h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em}
+.sync{margin-left:auto;color:var(--mute);font-size:13px}
+.btn{background:var(--card2);border:1px solid var(--line);border-radius:4px;padding:7px 13px}.btn:hover{border-color:var(--link)}
+.btn.main{background:var(--go);border-color:var(--go);color:#fff;font-weight:600}
+.btn.plain{background:none;border-color:transparent;color:var(--link);padding-inline:6px}
+.party{padding:18px 0 4px}
+.party h2,.none h2{font-size:15px;margin:0 0 8px;font-weight:600}
+.groups{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.groups .btn small{color:var(--mute);margin-left:6px}
+.others{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:14px}.others .btn{display:flex;gap:7px;align-items:center;padding:4px 10px 4px 5px;color:var(--text)}
+.people{display:flex;gap:8px;flex-wrap:wrap}
+.person{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.person>button{background:none;border:0;display:flex;align-items:center;gap:9px;padding:6px 10px 6px 6px;text-align:left}
+.person small{display:block;color:var(--mute);font-size:12px}.person small.warn{color:var(--warn)}
+.person[data-on="0"]{opacity:.55;border-style:dashed}
+.person .x{padding:0 10px;color:var(--mute);border-left:1px solid var(--line)}.person .x:hover{color:#fff}
+.av{width:34px;height:34px;border-radius:3px;background:var(--card2);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;object-fit:cover}
+.av.s{width:24px;height:24px;font-size:11px}
+form.add{margin-top:10px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+form.add textarea{flex:1 1 340px;min-height:64px;background:var(--deep);border:1px solid var(--line);border-radius:4px;padding:8px 10px;resize:vertical}
+.note{color:var(--warn);font-size:14px;margin:8px 0 0}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:16px 0 12px}
+.tabs{display:flex;gap:4px;margin-right:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:7px 10px;color:var(--mute);font-weight:600}
+.tabs button[aria-pressed=true]{color:#fff;border-color:var(--link)}
+.bar input,.bar select{background:var(--deep);border:1px solid var(--line);border-radius:4px;padding:7px 9px;min-width:0}
+.bar label.ck{display:flex;gap:6px;align-items:center;color:var(--mute)}
+.pic{background:linear-gradient(135deg,hsl(var(--h) 45% 32%),hsl(calc(var(--h) + 50) 50% 16%));display:grid;place-items:center;overflow:hidden;aspect-ratio:460/215;position:relative}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic span{color:#fff;font-weight:800;font-size:19px;padding:12px;text-align:center;line-height:1.15;text-wrap:balance}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;background:var(--deep);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.hero .left{display:flex;flex-direction:column;gap:6px}.hero .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.hero .grid img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}.hero .pic{flex:1 0 auto}.hero .pic span{font-size:36px}
+.hero .in{padding:20px;display:flex;flex-direction:column;gap:10px}
+.hero h3{font-size:25px}.hero p{margin:0;color:var(--mute)}
+h3{margin:0;font-size:18px;font-weight:600;line-height:1.25}h3 a{color:#fff}
+.row{display:grid;grid-template-columns:230px minmax(0,1fr) 300px;gap:16px;background:var(--card);border-radius:4px;margin-bottom:8px;overflow:hidden}
+.row .pic{align-self:start}
+.mid{padding:12px 0;display:flex;flex-direction:column;gap:6px}
+.meta{color:var(--mute);font-size:13px}.good{color:var(--link)}.mixed{color:#d3b27a}.poor{color:#e08a72}
+.mid p{margin:0;color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;display:block}
+.tags{display:flex;gap:5px;flex-wrap:wrap}.tags span{background:var(--card2);border-radius:3px;padding:1px 7px;font-size:12px;color:#b9c9dc}
+.who{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:13px;color:var(--mute);align-items:center}
+.who div{display:flex;gap:4px;align-items:center}
+.buy{padding:12px;background:#0003;display:flex;flex-direction:column;gap:4px}
+.buy .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:3px}
+.buy .head b{font-size:19px;color:#fff}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:5px 8px;background:var(--card2);border-radius:3px;color:var(--text);font-size:14px}
+.offer:hover{text-decoration:none;background:#324460}
+.offer .n{overflow-wrap:anywhere}.offer small{color:var(--mute);display:block;font-size:12px}
+.offer .t{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;min-width:62px}
+.offer.best{box-shadow:inset 3px 0 var(--sale)}
+.cut{background:var(--saleBg);color:var(--sale);font-weight:700;font-size:13px;padding:1px 5px;border-radius:2px}
+.acts{display:flex;gap:6px;margin-top:auto;padding-top:4px;flex-wrap:wrap}.acts .btn{padding:4px 10px;font-size:13px}
+.btn[aria-pressed=true]{background:#24506f;border-color:var(--link)}
+.shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;padding:0 12px 12px}
+.shots img{width:100%;border-radius:3px;display:block}.shots p{grid-column:1/-1;margin:4px 0 0;max-width:75ch}
+.none{padding:44px 0;text-align:center;color:var(--mute)}
+footer{color:var(--mute);font-size:13px;padding:18px 0 40px}
+@media(max-width:900px){.row{grid-template-columns:150px minmax(0,1fr);gap:12px}.row .pic span{font-size:14px}.buy{grid-column:1/-1}.mid{padding-right:12px}.hero{grid-template-columns:1fr}.tabs{width:100%}.bar input{flex:1 1 150px}}
+@media(max-width:520px){.row{grid-template-columns:1fr}.mid{padding:0 12px}.sync{margin-left:0;order:3;width:100%}header .wrap{justify-content:space-between}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Next Up</h1><span class="sync" id="sync" role="status"></span><button class="btn" id="refresh">Refresh</button></div></header>
+<main class="wrap">
+  <section class="party">
+    <div class="groups" id="groups" role="group" aria-label="Groups"></div>
+    <h2>Who's playing</h2>
+    <div class="people" id="people"></div>
+    <form class="add" id="add" hidden>
+      <textarea id="links" aria-label="Steam profile links" placeholder="Paste Steam profile links, one per line&#10;https://steamcommunity.com/id/…"></textarea>
+      <button class="btn main">Add people</button>
+      <div class="others" id="others"></div>
+    </form>
+    <div id="notes" aria-live="polite"></div>
+  </section>
+  <div class="bar" id="bar">
+    <div class="tabs"><button data-tab="all"></button><button data-tab="proposed"></button></div>
+    <input type="search" id="q" placeholder="Search name or tag" aria-label="Search name or tag">
+    <select id="mode" aria-label="Play style"><option value="">Any multiplayer</option><option value="coop">Co-op</option><option value="pvp">PvP</option><option value="online">Online</option><option value="couch">Same screen</option><option value="crossplay">Cross-platform</option></select>
+    <select id="max" aria-label="Price per person"><option value="">Any price</option><option value="0">Free</option><option value="1000">10 or less each</option><option value="2000">20 or less each</option><option value="3000">30 or less each</option></select>
+    <select id="sort" aria-label="Sort by"><option value="want">Most wanted</option><option value="total">Lowest group cost</option><option value="need">Fewest copies to buy</option><option value="review">Best reviewed</option><option value="cut">Biggest discount</option></select>
+    <label class="ck"><input type="checkbox" id="soon">Show unreleased</label>
+  </div>
+  <div id="list"></div>
+  <footer id="foot"></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const mem = { get(k, d) { try { return JSON.parse(localStorage[k]) ?? d; } catch { return d; } }, set(k, v) { try { localStorage[k] = JSON.stringify(v); } catch {} } };
+let S = null, tab = 'all', shown = 25, errors = [], poll = null, adding = false;
+const open = new Set();
+// The chosen group lives in the address, so a link opens the right one. Who's sitting out is kept per group.
+const fromHash = () => location.hash.match(/^#g=([\w-]+)$/)?.[1];
+let gid = fromHash() ?? mem.get('group', ''), off = new Set(), want = 0;
+
+const money = (c, cur = S.currency) => c === 0 ? 'Free' : new Intl.NumberFormat(undefined, { style: 'currency', currency: cur }).format(c / 100);
+const hue = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
+const groupName = () => S.groups.find(g => g.id === S.group)?.name;
+const person = id => S.members.find(m => m.id === id);
+const av = (m, s = '') => m.avatar ? `<img class="av ${s}" src="${esc(m.avatar)}" alt="" title="${esc(m.name)}">` : `<span class="av ${s}" title="${esc(m.name)}" style="background:hsl(${hue(m.name)} 40% 34%)">${esc(m.name[0])}</span>`;
+
+async function api(path, data) {
+  const asked = want;
+  const r = await fetch(data ? path : `${path}?group=${encodeURIComponent(gid)}`, data && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ group: gid, ...data }) });
+  const j = await r.json();
+  if (asked !== want) return j; // switched group while this was on its way
+  if (!r.ok) throw new Error(j.error);
+  if (S?.group !== j.group) {
+    gid = j.group; off = new Set(mem.get('off:' + gid, [])); open.clear(); shown = 25; adding = false;
+    mem.set('group', gid); history.replaceState(null, '', '#g=' + gid);
+  }
+  S = j; errors = j.errors ?? []; render();
+  clearTimeout(poll);
+  if (S.syncing) poll = setTimeout(() => act('/api/state', undefined, true), 1500);
+  return j;
+}
+const go = id => { if (id === gid) return; want++; gid = id; clearTimeout(poll); act('/api/state'); };
+const act = (p, d, quiet) => api(p, d).catch(e => { errors = [quiet ? 'Lost contact with the server. Reload to try again.' : e.message]; if (S) { gid = S.group; render(); } else $('notes').innerHTML = `<p class="note">${esc(errors[0])}</p>`; });
+
+function evaluate(g) {
+  const on = S.members.filter(m => !off.has(m.id));
+  const wants = on.filter(m => g.wants.includes(m.id)), owns = on.filter(m => g.owns.includes(m.id));
+  const needs = on.filter(m => !g.owns.includes(m.id));
+  const offers = [];
+  if (g.free) offers.push({ shop: 'Steam', price: 0, cut: 0, currency: S.currency, url: g.url, steamKey: true });
+  else if (g.steam) offers.push({ shop: 'Steam', ...g.steam, currency: S.currency, url: g.url, steamKey: true });
+  const others = g.free ? [] : g.offers;
+  const usable = [...offers, ...others].filter(o => o.steamKey !== false && o.currency === S.currency).sort((a, b) => a.price - b.price);
+  const best = usable[0] ?? null;
+  return { g, wants, owns, needs, steam: offers[0], others, best, total: best ? best.price * needs.length : null };
+}
+
+function offer(o, x) {
+  const n = x.needs.length, note = [];
+  if (o.steamKey === false) note.push(`not a Steam copy${o.drm ? ` (${o.drm})` : ''}`);
+  else if (o.steamKey === null) note.push('check activation');
+  if (o.voucher) note.push(`code ${o.voucher}`);
+  if (n > 1 && o.price) note.unshift(`${money(o.price, o.currency)} each`);
+  return `<a class="offer ${o === x.best && n ? 'best' : ''}" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer"><span class="n">${esc(o.shop)}${note.length ? `<small>${esc(note.join(', '))}</small>` : ''}</span>${o.cut ? `<span class="cut">-${Math.round(o.cut)}%</span>` : '<span></span>'}<span class="t">${money(o.price * Math.max(n, 1), o.currency)}</span></a>`;
+}
+
+function buy(x) {
+  const { g, needs, steam, others, best, total } = x, n = needs.length, all = open.has(g.appid);
+  // Best-value first, but keep Steam's own price visible as the reference.
+  const ranked = [...others].sort((a, b) => (a.steamKey === false) - (b.steamKey === false) || a.price - b.price);
+  const list = [...(steam ? [steam] : []), ...(all ? ranked : ranked.slice(0, 3))];
+  const title = !n ? 'Everyone owns it' : g.free ? 'Free to play' : !best ? (g.comingSoon ? 'Not out yet' : 'No price found') : `Best for ${n} ${n === 1 ? 'copy' : 'copies'}`;
+  const p = S.proposed.includes(g.appid);
+  return `<div class="buy"><div class="head"><span>${title}</span>${n && best && !g.free ? `<b>${money(total)}</b>` : ''}</div>
+    ${n ? list.map(o => offer(o, x)).join('') : ''}
+    ${all && g.low !== null ? `<span class="meta">Lowest ever tracked: ${money(g.low)}</span>` : ''}
+    <div class="acts"><button class="btn" data-key="p${g.appid}" data-propose="${g.appid}" aria-pressed="${p}">${p ? 'Proposed' : 'Propose'}</button><button class="btn" data-key="o${g.appid}" data-open="${g.appid}" aria-expanded="${all}">${all ? 'Less' : n && ranked.length > 3 ? `Details, ${ranked.length - 3} more shops` : 'Details'}</button></div></div>`;
+}
+
+function review(g) {
+  if (!g.review) return '';
+  const c = g.review.pct >= 70 ? 'good' : g.review.pct >= 40 ? 'mixed' : 'poor';
+  return `<span class="${c}">${esc(g.review.label)}</span> (${g.review.pct}% of ${g.review.count.toLocaleString()})`;
+}
+const faces = (label, l, mark) => l.length ? `<div>${label} ${l.map(m => av(m, 's') + (mark?.(m) ? '<span class="mixed" title="Library is private, so this is a guess">?</span>' : '')).join('')}</div>` : '';
+const who = x => `<div class="who">${faces('Want it', x.wants)}${faces('Own it', x.owns)}${faces('Need it', x.needs, m => !m.libraryKnown)}</div>`;
+const pic = g => `<a class="pic" style="--h:${hue(g.name)}" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><span>${esc(g.name)}</span>${g.image ? `<img loading="lazy" src="${esc(g.image)}" alt="">` : ''}</a>`;
+const name = g => `<h3><a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${esc(g.name)}</a></h3>`;
+const meta = g => `<div class="meta">${[review(g), g.comingSoon ? 'Coming soon' : g.released ? new Date(g.released).getFullYear() : ''].filter(Boolean).join(' · ')}</div>`;
+const tags = g => g.tags.length ? `<div class="tags">${g.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : '';
+const more = g => open.has(g.appid) ? `<div class="shots"><p>${esc(g.blurb)}${g.developer ? ` <span class="meta">By ${esc(g.developer)}.</span>` : ''}</p>${g.shots.map(s => `<img loading="lazy" src="${esc(s)}" alt="">`).join('')}</div>` : '';
+
+const SORT = {
+  want: (a, b) => b.wants.length - a.wants.length || (b.g.review?.pct ?? 0) - (a.g.review?.pct ?? 0),
+  total: (a, b) => (a.total ?? 1e12) - (b.total ?? 1e12),
+  need: (a, b) => a.needs.length - b.needs.length || b.wants.length - a.wants.length,
+  review: (a, b) => (b.g.review?.pct ?? -1) - (a.g.review?.pct ?? -1),
+  cut: (a, b) => (b.best?.cut ?? 0) - (a.best?.cut ?? 0),
+};
+
+function render() {
+  const focus = document.activeElement?.dataset?.key;
+  const empty = !S.members.length;
+  $('groups').innerHTML = S.groups.map(g => `<button class="btn" data-key="g${g.id}" data-group="${g.id}" aria-pressed="${g.id === S.group}">${esc(g.name)}<small>${g.count}</small></button>`).join('')
+    + `<button class="btn plain" data-key="gn" data-newgroup>New group</button><button class="btn plain" data-key="gr" data-rename>Rename</button>${S.groups.length > 1 ? '<button class="btn plain" data-key="gd" data-delgroup>Delete</button>' : ''}`;
+  $('others').innerHTML = S.others.length ? `From your other groups: ${S.others.map(m => `<button type="button" class="btn" data-key="a${m.id}" data-addid="${m.id}">${av(m, 's')}${esc(m.name)}</button>`).join('')}` : '';
+  $('people').innerHTML = S.members.map(m => {
+    const priv = m.libraryKnown === false, noList = m.wishlistCount === 0;
+    const sub = m.wishlistCount === null ? 'loading' : [noList ? 'wishlist empty or private' : `${m.wishlistCount} wished`, priv ? 'library private' : ''].filter(Boolean).join(', ');
+    return `<div class="person" data-on="${off.has(m.id) ? 0 : 1}"><button data-key="m${m.id}" data-toggle="${m.id}" aria-pressed="${!off.has(m.id)}" title="Include or leave out">${av(m)}<span>${esc(m.name)}<small class="${priv || noList ? 'warn' : ''}">${off.has(m.id) ? 'sitting out' : sub}</small></span></button><button class="x" data-remove="${m.id}" aria-label="Remove ${esc(m.name)}">×</button></div>`;
+  }).join('') + (empty ? '' : `<button class="btn plain" data-key="add" data-add aria-expanded="${adding}">Add people</button>`);
+  $('add').hidden = !(empty || adding);
+  $('notes').innerHTML = [...errors, ...S.warnings].map(e => `<p class="note">${esc(e)}</p>`).join('');
+  $('sync').textContent = S.syncing ? 'Refreshing wishlists and prices…' : S.syncedAt ? `${S.demo ? 'Demo data. ' : ''}Updated ${new Date(S.syncedAt).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}` : '';
+  $('refresh').disabled = S.syncing || empty; $('bar').hidden = empty;
+
+  const q = $('q').value.trim().toLowerCase(), mode = $('mode').value, max = $('max').value;
+  const live = S.games.map(evaluate).filter(x => x.wants.length || S.proposed.includes(x.g.appid));
+  const base = live.filter(x => $('soon').checked || !x.g.comingSoon || S.proposed.includes(x.g.appid));
+  const isP = x => S.proposed.includes(x.g.appid);
+  document.querySelectorAll('[data-tab]').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.tab === tab);
+    b.textContent = b.dataset.tab === 'all' ? `Wishlisted (${base.filter(x => x.wants.length).length})` : `Proposed (${base.filter(isP).length})`;
+  });
+  const list = base.filter(x => (tab === 'proposed' ? isP(x) : x.wants.length)
+    && (!mode || x.g.modes.includes(mode)) && (max === '' || (x.best && x.best.price <= +max))
+    && (!q || x.g.name.toLowerCase().includes(q) || x.g.tags.some(t => t.toLowerCase().includes(q)))).sort(SORT[$('sort').value]);
+
+  let html = '';
+  if (empty) html = '<div class="none"><h2>Add your group to get started</h2>Paste Steam profile links above. Profiles and game details need to be public.</div>';
+  else if (!list.length) html = `<div class="none">${S.syncing && !S.games.length ? 'Reading wishlists. The first load can take a minute.' : tab === 'proposed' ? 'Nothing proposed yet. Press Propose on a game to put it on this list.' : 'No games match. Try a different play style or price.'}</div>`;
+  else {
+    const [top, ...rest] = list, hero = tab === 'all' && !q;
+    if (hero) html += `<article class="hero"><div class="left">${pic(top.g)}${top.g.shots.length ? `<div class="grid">${top.g.shots.map(s => `<img src="${esc(s)}" alt="">`).join('')}</div>` : ''}</div><div class="in">${name(top.g)}${meta(top.g)}<p>${esc(top.g.blurb)}</p>${tags(top.g)}${who(top)}${buy(top)}</div></article>`;
+    const rows = hero ? rest : list;
+    html += rows.slice(0, shown).map(x => `<article class="row">${pic(x.g)}<div class="mid">${name(x.g)}${meta(x.g)}${tags(x.g)}${who(x)}${open.has(x.g.appid) ? '' : `<p>${esc(x.g.blurb)}</p><div class="strip">${x.g.shots.slice(0, 3).map(s => `<img loading="lazy" src="${esc(s)}" alt="">`).join('')}</div>`}</div>${buy(x)}${more(x.g)}</article>`).join('');
+    if (rows.length > shown) html += `<button class="btn" data-more>Show more (${rows.length - shown})</button>`;
+  }
+  $('list').innerHTML = html;
+  $('foot').innerHTML = empty ? '' : `${S.hidden && !S.syncing ? `Hidden from this list: ${S.hidden} wishlisted ${S.hidden === 1 ? 'item that is' : 'items that are'} single-player, DLC or not a game. ` : ''}Third-party prices from ${S.priceSource === 'CheapShark' ? '<a href="https://www.cheapshark.com" target="_blank" rel="noopener noreferrer">CheapShark</a>' : '<a href="https://isthereanydeal.com" target="_blank" rel="noopener noreferrer">IsThereAnyDeal</a>'}. Check the price and region on the shop's page before buying. Not affiliated with Valve.`;
+  if (focus) document.querySelector(`[data-key="${CSS.escape(focus)}"]`)?.focus();
+}
+// A missing image falls back to the title card behind it.
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !S) return;
+  const d = b.dataset;
+  if (d.toggle) { off.has(d.toggle) ? off.delete(d.toggle) : off.add(d.toggle); mem.set('off:' + gid, [...off]); render(); }
+  else if (d.group) go(d.group);
+  else if ('newgroup' in d) { const n = prompt('Name for the new group'); if (n?.trim()) act('/api/groups', { name: n }); }
+  else if ('rename' in d) { const n = prompt('Rename this group', groupName()); if (n?.trim()) act('/api/groups/rename', { name: n }); }
+  else if ('delgroup' in d) { if (confirm(`Delete the group "${groupName()}" and its proposals?`)) act('/api/groups/remove', {}); }
+  else if (d.addid) act('/api/members', { profiles: d.addid });
+  else if (d.remove) { if (confirm(`Remove ${person(d.remove)?.name} from ${groupName()}?`)) act('/api/members/remove', { id: d.remove }); }
+  else if (d.propose) act('/api/propose', { appid: +d.propose, on: b.getAttribute('aria-pressed') !== 'true' });
+  else if (d.open) { open.has(+d.open) ? open.delete(+d.open) : open.add(+d.open); render(); }
+  else if (d.tab) { tab = d.tab; shown = 25; render(); }
+  else if ('add' in d) { adding = !adding; render(); if (adding) $('links').focus(); }
+  else if ('more' in d) { shown += 25; render(); }
+  else if (b.id === 'refresh') act('/api/sync', {});
+});
+$('add').addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = e.submitter; if (b) b.disabled = true;
+  await act('/api/members', { profiles: $('links').value });
+  if (b) b.disabled = false;
+  if (!errors.length) { $('links').value = ''; adding = false; render(); }
+});
+for (const id of ['q', 'mode', 'max', 'sort', 'soon']) $(id).addEventListener('input', () => { shown = 25; if (S) render(); });
+addEventListener('hashchange', () => { const h = fromHash(); if (h) go(h); });
+act('/api/state');
+</script>
+</body>
+</html>

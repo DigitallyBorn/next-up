@@ -1,0 +1,14 @@
+{
+  "name": "next-up",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Group wishlist storefront: what should we play next, and what does it cost to get everyone in?",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "check": "node --env-file-if-exists=.env check.js",
+    "demo": "node test/demo.js",
+    "test": "node --test test/app.test.js"
+  }
+}

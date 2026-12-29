@@ -1,0 +1,13 @@
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { startMock, people } from './mock.js';
+const m = await startMock();
+Object.assign(process.env, { DEMO: '1', STEAM_API_KEY: 'demo', ITAD_API_KEY: 'demo', STEAM_API: m.url, STEAM_CDN: `${m.url}/img/`, ITAD_API: m.url, DATA_DIR: mkdtempSync(path.join(tmpdir(), 'next-up-')) });
+await import('../server.js');
+const port = process.env.PORT || 8080;
+const api = (p, d) => fetch(`http://127.0.0.1:${port}/api/${p}`, d && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }).then(r => r.json());
+const first = (await api('state')).group;
+await api('members', { group: first, profiles: people.map(p => p.steamid).join(' ') });
+const duo = (await api('groups', { name: 'Co-op duo' })).group;
+await api('members', { group: duo, profiles: people.slice(0, 2).map(p => p.steamid).join(' ') });
